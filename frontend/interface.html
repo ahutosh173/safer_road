@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Safety First Risk Assessment</title>
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f7;
+    margin: 20px;
+    color: #333;
+  }
+
+  h1 {
+    color: #1f4e79;
+    text-align: center;
+  }
+
+  form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #055a8c;
+  }
+
+  select, input[type="range"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  #curvature-value {
+    font-weight: bold;
+    margin-left: 10px;
+    color: #007acc;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #005a99;
+  }
+
+  #accident-risk {
+    font-weight: bold;
+    color: #d33333;
+    font-size: 1.2em;
+  }
+
+  /* Optional to style the accident risk label */
+  div > label {
+    font-size: 1.1em;
+  }
+</style>
+
+<body>
+    <h1>Safety First: Accident Risk Assessment</h1>
+    <form id="risk-form">
+        <!-- 1. Road Type -->
+        <label for="road_type">Choose road type:</label>
+        <select id="road_type" name="road_type" required>
+            <option value="">--Select--</option>
+            <option value="urban">Urban</option>
+            <option value="rural">Rural</option>
+            <option value="highway">Highway</option>
+        </select>
+        <br><br>
+
+        <!-- 2. Number of Lanes -->
+        <label for="num_lanes">Number of lanes:</label>
+        <select id="num_lanes" name="num_lanes" required>
+            <option value="">--Select--</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select>
+        <br><br>
+
+       <label for="curvature">Choose value of curvature:</label>
+<input type="range" id="curvature" name="curvature" min="0" max="1" step="0.01" value="0">
+<span id="curvature-value">0</span>
+
+<br></br>
+        <!-- 4. Speed Limit -->
+        <label for="speed_limit">Choose speed limit:</label>
+        <select id="speed_limit" name="speed_limit" required>
+            <option value="">--Select--</option>
+            <option value="35">35</option>
+            <option value="70">70</option>
+            <option value="60">60</option>
+            <option value="45">45</option>
+            <option value="25">25</option>
+        </select>
+        <br><br>
+
+        <!-- 5. Lighting -->
+        <label for="lighting">Choose lighting:</label>
+        <select id="lighting" name="lighting" required>
+            <option value="">--Select--</option>
+            <option value="daylight">Daylight</option>
+            <option value="dim">Dim</option>
+            <option value="night">Night</option>
+        </select>
+        <br><br>
+
+        <!-- 6. Weather -->
+        <label for="weather">Choose weather:</label>
+        <select id="weather" name="weather" required>
+            <option value="">--Select--</option>
+            <option value="rainy">Rainy</option>
+            <option value="clear">Clear</option>
+            <option value="foggy">Foggy</option>
+        </select>
+        <br><br>
+
+        <!-- 7. Road Signs Present -->
+        <label for="road_signs_present">Road signs present:</label>
+        <select id="road_signs_present" name="road_signs_present" required>
+            <option value="">--Select--</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+        <br><br>
+
+        <!-- 8. Public Road -->
+        <label for="public_road">Public road:</label>
+        <select id="public_road" name="public_road" required>
+            <option value="">--Select--</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+        <br><br>
+
+        <!-- 9. Time of Day -->
+        <label for="time_of_day">Time of day:</label>
+        <select id="time_of_day" name="time_of_day" required>
+            <option value="">--Select--</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+            <option value="morning">Morning</option>
+        </select>
+        <br><br>
+
+        <!-- 10. Holiday -->
+        <label for="holiday">Holiday:</label>
+        <select id="holiday" name="holiday" required>
+            <option value="">--Select--</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+        <br><br>
+
+        <!-- 11. School Season -->
+        <label for="school_season">School season:</label>
+        <select id="school_season" name="school_season" required>
+            <option value="">--Select--</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+        <br><br>
+
+        <!-- 12. Number of Reported Accidents -->
+        <label for="num_reported_accidents">Number of reported accidents:</label>
+        <select id="num_reported_accidents" name="num_reported_accidents" required>
+            <option value="">--Select--</option>
+            <option value="0.0">0.0</option>
+            <option value="1.0">1.0</option>
+            <option value="2.0">2.0</option>
+            <option value="3.0">3.0</option>
+            <option value="4.0">4.0</option>
+            <option value="5.0">5.0</option>
+            <option value="6.0">6.0</option>
+            <option value="7.0">7.0</option>
+        </select>
+        <br><br>
+
+        <!-- Accident Risk Display -->
+        <div>
+            <label>Accident Risk: </label>
+            <span id="accident-risk">0</span>
+        </div>
+        <br>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn">Submit</button>
+    </form>
+    <script>
+    // Get references to the slider and display span
+    const curvatureSlider = document.getElementById('curvature');
+    const curvatureValue = document.getElementById('curvature-value');
+
+    // Update the display whenever the slider moves
+    curvatureSlider.addEventListener('input', function() {
+        curvatureValue.textContent = this.value;
+    });
+
+    // Optionally, initialize the display on page load
+    window.addEventListener('DOMContentLoaded', function() {
+        curvatureValue.textContent = curvatureSlider.value;
+    });
+</script>
+<script>
+document.getElementById('risk-form').addEventListener('submit', async function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // Gather the values
+    const data = {
+        road_type: document.getElementById('road_type').value,
+        num_lanes: parseInt(document.getElementById('num_lanes').value),
+        curvature: parseFloat(document.getElementById('curvature').value),
+        speed_limit: parseInt(document.getElementById('speed_limit').value),
+        lighting: document.getElementById('lighting').value,
+        weather: document.getElementById('weather').value,
+        road_signs_present: document.getElementById('road_signs_present').value,
+        public_road: document.getElementById('public_road').value,
+        time_of_day: document.getElementById('time_of_day').value,
+        holiday: document.getElementById('holiday').value,
+        school_season: document.getElementById('school_season').value,
+        num_reported_accidents: parseFloat(document.getElementById('num_reported_accidents').value),
+    };
+
+    // Check for missing fields
+    for (const key in data) {
+        if (data[key] === "" || isNaN(data[key]) && (typeof data[key] === "number")) {
+            alert("Please fill out all fields before submitting.");
+            return;
+        }
+    }
+
+    // Send data to backend
+    try {
+        const response = await fetch('https://your-backend-service-url.onrender.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data),
+        });
+
+        if (!response.ok) {
+            alert('Server error. Try again.');
+        } else {
+            const result = await response.json();
+            // alert('Data successfully sent to backend! See server logs.');
+        }
+    } catch (error) {
+        alert('Could not reach backend. Is the server running?');
+    }
+});
+</script>
+
+<script>
+document.getElementById('risk-form').addEventListener('submit', async function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // Gather the values
+    const data = {
+        road_type: document.getElementById('road_type').value,
+        num_lanes: parseInt(document.getElementById('num_lanes').value),
+        curvature: parseFloat(document.getElementById('curvature').value),
+        speed_limit: parseInt(document.getElementById('speed_limit').value),
+        lighting: document.getElementById('lighting').value,
+        weather: document.getElementById('weather').value,
+        road_signs_present: document.getElementById('road_signs_present').value,
+        public_road: document.getElementById('public_road').value,
+        time_of_day: document.getElementById('time_of_day').value,
+        holiday: document.getElementById('holiday').value,
+        school_season: document.getElementById('school_season').value,
+        num_reported_accidents: parseFloat(document.getElementById('num_reported_accidents').value),
+    };
+
+    // Check for missing fields
+    for (const key in data) {
+        if (data[key] === "" || (typeof data[key] === "number" && isNaN(data[key]))) {
+            alert("Please fill out all fields before submitting.");
+            return;
+        }
+    }
+
+    try {
+        const response = await fetch('https://your-backend-service-url.onrender.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+
+        if (!response.ok) {
+            alert('Server error. Try again.');
+            return;
+        }
+
+        const result = await response.json();
+
+        // Update the accident risk value on the page
+        document.getElementById('accident-risk').textContent = result.prediction.toFixed(4);
+
+        // alert('Prediction updated!');
+    } catch (error) {
+        alert('Could not reach backend. Is the server running?');
+    }
+});
+</script>
+
+
+</body>
+</html>
