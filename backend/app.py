@@ -2,6 +2,8 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 import pickle
 import numpy as np
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import os
 
 app = FastAPI()
@@ -45,3 +47,9 @@ async def receive_form(request: Request):
         "prediction": float(prediction),
         "received_data": data
     }
+
+frontend_dir = os.path.join(os.path.dirname(__file__), "../frontend")
+app.mount("/frontend", StaticFiles(directory=frontend_dir), name="frontend")
+@app.get("/")
+async def serve_home():
+    return FileResponse(os.path.join(frontend_dir, "interface.html"))
