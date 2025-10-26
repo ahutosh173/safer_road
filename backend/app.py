@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 import pickle
 import numpy as np
+import os
 
 app = FastAPI()
 
@@ -14,7 +15,8 @@ app.add_middleware(
 )
 
 # Load the pickled CatBoost model once on startup
-with open("model_catboost1.pkl", "rb") as f:
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "model_catboost1.pkl")
+with open(MODEL_PATH, "rb") as f:
     model = pickle.load(f)
 
 @app.post("/submit")
